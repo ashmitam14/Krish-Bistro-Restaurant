@@ -1,8 +1,8 @@
-// File: C:\Users\ashmi\Desktop\Krish Bistro Restaurant\src\app\specials\page.jsx
-import * as entry from '../../../../src/app/specials/page.js'
+// File: C:\Users\ashmi\Desktop\Krish Bistro Restaurant\src\app\experience\page.jsx
+import * as entry from '../../../../src/app/experience/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../src/app/specials/page.js')
+type TEntry = typeof import('../../../../src/app/experience/page.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }
