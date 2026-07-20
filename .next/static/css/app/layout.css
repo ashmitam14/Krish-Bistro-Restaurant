@@ -289,6 +289,9 @@
   .top-6 {
     top: calc(var(--spacing) * 6);
   }
+  .top-12 {
+    top: calc(var(--spacing) * 12);
+  }
   .top-40 {
     top: calc(var(--spacing) * 40);
   }
@@ -1065,6 +1068,9 @@
   .bg-\[\#5C061C\]\/90 {
     background-color: color-mix(in oklab, #5C061C 90%, transparent);
   }
+  .bg-\[\#6F341F\] {
+    background-color: #6F341F;
+  }
   .bg-\[\#EAE1DF\]\/90 {
     background-color: color-mix(in oklab, #EAE1DF 90%, transparent);
   }
@@ -1481,6 +1487,9 @@
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
   }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
   .pb-6 {
     padding-bottom: calc(var(--spacing) * 6);
   }
@@ -1708,6 +1717,9 @@
   }
   .text-\[\#4B4446\] {
     color: #4B4446;
+  }
+  .text-\[\#4B4446\]\/80 {
+    color: color-mix(in oklab, #4B4446 80%, transparent);
   }
   .text-\[\#5C061C\] {
     color: #5C061C;
@@ -2048,6 +2060,9 @@
       .hover\:border-burgundy\/40:hover {
         border-color: color-mix(in oklab, var(--color-burgundy) 40%, transparent);
       }
+    }
+    .hover\:bg-\[\#5B281A\]:hover {
+      background-color: #5B281A;
     }
     .hover\:bg-\[\#FCEEEF\]:hover {
       background-color: #FCEEEF;

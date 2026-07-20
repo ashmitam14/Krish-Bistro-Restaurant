@@ -2,18 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, UserRound, Menu, X, CalendarDays } from "lucide-react";
+import { UserRound, Menu, X, CalendarDays, Phone, Mail, MapPin, Clock3 } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/flavours", label: "Flavors" },
   { href: "/specials", label: "Specials" },
   { href: "/reserve", label: "Reserve", icon: CalendarDays },
+  { href: "/points", label: "Bite Points" },
   { href: "/visit", label: "Visit" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#FCF6F5]/95 backdrop-blur-sm">
@@ -41,13 +43,42 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-5 text-burgundy">
-          <button aria-label="Search" className="p-1">
-            <Search className="h-6 w-6" />
-          </button>
-          <button aria-label="Account" className="p-1">
+        <div className="relative hidden md:flex items-center gap-5 text-burgundy">
+          <button
+            aria-label="Show restaurant details"
+            className="p-1"
+            onClick={() => setShowDetails((prev) => !prev)}
+          >
             <UserRound className="h-6 w-6" />
           </button>
+
+          {showDetails ? (
+            <div className="absolute right-0 top-12 w-80 rounded-2xl border border-black/5 bg-[#FCF6F5] p-5 shadow-xl text-[#4B4446]">
+              <div className="space-y-1 border-b border-black/5 pb-4">
+                <p className="font-serif text-xl italic text-burgundy">Krish Bistro</p>
+                <p className="text-sm text-[#4B4446]/80">Our restaurant details</p>
+              </div>
+
+              <div className="mt-4 space-y-3 text-sm">
+                <div className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4 shrink-0 text-burgundy" />
+                  <span>123 Culinary Lane, Mumbai, IN</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 shrink-0 text-burgundy" />
+                  <span>+91 98765 43210</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-burgundy" />
+                  <span>concierge@krishbistro.com</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Clock3 className="h-4 w-4 shrink-0 text-burgundy" />
+                  <span>Open daily, 11:00 AM - 11:00 PM</span>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <button
@@ -61,7 +92,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      <div className={`${open ? "block" : "hidden"} md:hidden border-t border-black/5 bg-[#FCF6F5]`}>
+        <div className={`${open ? "block" : "hidden"} md:hidden border-t border-black/5 bg-[#FCF6F5]`}>
         <div className="mx-auto flex max-w-7xl flex-col px-4 py-4 sm:px-6">
           {navLinks.map((link) => {
             const Icon = link.icon;

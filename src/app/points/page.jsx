@@ -270,7 +270,7 @@ const Points = () => {
                 Gift a free dessert to a friend and earn 200 points when they visit.
               </p>
               
-              <Button variant="primary" className="bg-white text-burgundy hover:bg-cream hover:text-burgundy-dark w-full py-3.5 rounded-xl font-bold">
+              <Button variant="primary" className="w-full py-3.5 rounded-xl font-bold bg-[#6F341F] text-white hover:bg-[#5B281A]">
                 <span>Share Invite</span>
               </Button>
             </div>
