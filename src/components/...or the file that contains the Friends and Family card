@@ -1,0 +1,6 @@
+<Image
+  src="/images/family-friends.jpg"
+  alt="Friends and Family Dining"
+  fill
+  className="object-cover" />
+/>

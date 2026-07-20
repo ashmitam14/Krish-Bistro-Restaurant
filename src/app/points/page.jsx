@@ -1,46 +1,46 @@
 "use client";
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { Tag, QrCode, Lock, Users, ArrowRight } from 'lucide-react';
-import Button from '../../components/Button';
+import React, { useState } from "react";
+import Image from "next/image";
+import { Tag, QrCode, Lock, Users, ArrowRight } from "lucide-react";
+import Button from "../../components/Button";
 
 const Points = () => {
-  const [activeTab, setActiveTab] = useState('All');
+  const [activeTab, setActiveTab] = useState("All");
 
-  const tabs = ['All', 'Appetizers', 'Desserts', 'Wine'];
+  const tabs = ["All", "Appetizers", "Desserts", "Wine"];
 
   const rewards = [
     {
       id: 1,
-      title: 'Signature Dessert',
-      description: 'Choice of molten lava cake or panna cotta.',
+      title: "Signature Dessert",
+      description: "Choice of molten lava cake or panna cotta.",
       points: 500,
-      image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&q=80&w=800',
+      image: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&q=80&w=800",
       isReady: true,
-      category: 'Desserts'
+      category: "Desserts",
     },
     {
       id: 2,
-      title: 'Wine Pairing',
-      description: 'A curated glass of house-selected reserve wine.',
+      title: "Wine Pairing",
+      description: "A curated glass of house-selected reserve wine.",
       points: 800,
-      image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800',
+      image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800",
       isReady: true,
-      category: 'Wine'
+      category: "Wine",
     },
     {
       id: 3,
       title: "Chef's Tasting",
-      description: 'A private 3-course appetizer exploration.',
+      description: "A private 3-course appetizer exploration.",
       points: 1500,
-      image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=800',
+      image: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=800",
       isLocked: true,
-      lockedMessage: '250 MORE POINTS TO UNLOCK',
-      category: 'Appetizers'
-    }
+      lockedMessage: "250 MORE POINTS TO UNLOCK",
+      category: "Appetizers",
+    },
   ];
 
-  const filteredRewards = activeTab === 'All' ? rewards : rewards.filter(r => r.category === activeTab);
+  const filteredRewards = activeTab === "All" ? rewards : rewards.filter((r) => r.category === activeTab);
 
   return (
     <div className="space-y-16 pb-24 animate-fade-in bg-cream">
@@ -262,8 +262,11 @@ const Points = () => {
                 </div>
               </div>
               
-              <h3 className="font-serif text-2xl font-bold mb-3">Refer a Friend</h3>
-              <p className="text-sm text-white/80 leading-relaxed mb-8">
+              <h3 className="font-serif text-2xl font-bold mb-3 text-white">
+                Refer a Friend
+              </h3>
+
+              <p className="text-white/90">
                 Gift a free dessert to a friend and earn 200 points when they visit.
               </p>
               

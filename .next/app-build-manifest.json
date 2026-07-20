@@ -21,20 +21,15 @@
       "static/chunks/main-app.js",
       "static/chunks/app/specials/page.js"
     ],
-    "/experience/page": [
+    "/reserve/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/experience/page.js"
+      "static/chunks/app/reserve/page.js"
     ],
-    "/points/page": [
+    "/visit/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/points/page.js"
-    ],
-    "/_not-found/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
+      "static/chunks/app/visit/page.js"
     ]
   }
 }

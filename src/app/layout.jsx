@@ -33,12 +33,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${playfairDisplay.variable} ${plusJakartaSans.variable}`}>
-      <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-      </head>
-      <body className="bg-[#FDF8F7] text-[#3F3335] min-h-screen">
+    <html lang="en">
+      <body className="overflow-x-hidden">
         <div className="flex flex-col min-h-screen selection:bg-burgundy selection:text-white">
           {/* Navbar */}
           <Navbar />
