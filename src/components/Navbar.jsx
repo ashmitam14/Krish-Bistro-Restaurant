@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { UserRound, Menu, X, CalendarDays, Phone, Mail, MapPin, Clock3 } from "lucide-react";
+import { ShoppingCart, UserRound, Menu, X, CalendarDays, Phone, Mail, MapPin, Clock3 } from "lucide-react";
+import { useCart } from './CartContext';
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -16,6 +17,7 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const { totalItems, setIsCartOpen } = useCart();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#FCF6F5]/95 backdrop-blur-sm">
@@ -44,6 +46,20 @@ export default function Navbar() {
         </nav>
 
         <div className="relative hidden md:flex items-center gap-5 text-burgundy">
+          <button
+            type="button"
+            aria-label={`Open cart${totalItems > 0 ? ` with ${totalItems} items` : ''}`}
+            className="relative p-1"
+            onClick={() => setIsCartOpen(true)}
+          >
+            <ShoppingCart className="h-6 w-6" />
+            {totalItems > 0 ? (
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-burgundy px-1 text-[10px] font-semibold text-white shadow-sm">
+                {totalItems}
+              </span>
+            ) : null}
+          </button>
+
           <button
             aria-label="Show restaurant details"
             className="p-1"
@@ -81,15 +97,31 @@ export default function Navbar() {
           ) : null}
         </div>
 
-        <button
-          type="button"
-          className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-burgundy"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            type="button"
+            className="relative inline-flex items-center justify-center rounded-md p-2 text-burgundy"
+            onClick={() => setIsCartOpen(true)}
+            aria-label={`Open cart${totalItems > 0 ? ` with ${totalItems} items` : ''}`}
+          >
+            <ShoppingCart className="h-6 w-6" />
+            {totalItems > 0 ? (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-burgundy px-1 text-[10px] font-semibold text-white shadow-sm">
+                {totalItems}
+              </span>
+            ) : null}
+          </button>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-md p-2 text-burgundy"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
         <div className={`${open ? "block" : "hidden"} md:hidden border-t border-black/5 bg-[#FCF6F5]`}>

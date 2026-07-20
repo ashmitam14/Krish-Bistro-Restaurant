@@ -2,6 +2,7 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Chatbot from '../components/Chatbot';
+import { CartProvider } from '../components/CartContext';
 import { Outfit, Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 
 const outfit = Outfit({
@@ -35,21 +36,23 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="overflow-x-hidden">
-        <div className="flex flex-col min-h-screen selection:bg-burgundy selection:text-white">
-          {/* Navbar */}
-          <Navbar />
+        <CartProvider>
+          <div className="flex flex-col min-h-screen selection:bg-burgundy selection:text-white">
+            {/* Navbar */}
+            <Navbar />
 
-          {/* Main Content Area */}
-          <main className="flex-grow">
-            {children}
-          </main>
+            {/* Main Content Area */}
+            <main className="flex-grow">
+              {children}
+            </main>
 
-          {/* Footer */}
-          <Footer />
+            {/* Footer */}
+            <Footer />
 
-          {/* Floating Chatbot Assistant */}
-          <Chatbot />
-        </div>
+            {/* Floating Chatbot Assistant */}
+            <Chatbot />
+          </div>
+        </CartProvider>
       </body>
     </html>
   );

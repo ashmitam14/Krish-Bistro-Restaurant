@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { Info, ShoppingCart, Star, X } from 'lucide-react';
 import { dishDetailsById } from '../data/dishDetails';
+import { useCart } from './CartContext';
 
 const FALLBACK_IMAGE = '/food-fallback.svg';
 
@@ -10,6 +11,7 @@ const FoodCard = ({ item, onAddToCart }) => {
   const { name, price, rating, isVeg, isChefSpecial, description, image } = item;
   const [currentImage, setCurrentImage] = useState(image);
   const [isDishInfoOpen, setIsDishInfoOpen] = useState(false);
+  const { addToCart } = useCart();
   const dishDetails = dishDetailsById[item.id] || {
     id: item.id,
     name,
@@ -270,7 +272,7 @@ const FoodCard = ({ item, onAddToCart }) => {
             ${price.toFixed(2)}
           </span>
           <button
-            onClick={() => onAddToCart && onAddToCart(item)}
+            onClick={() => (onAddToCart ? onAddToCart(item) : addToCart(item))}
             className="p-3 bg-burgundy text-[#FDF8F7] rounded-xl hover:bg-burgundy-dark active:scale-90 transition-all shadow-sm hover:shadow cursor-pointer"
             aria-label={`Add ${name} to cart`}
           >
