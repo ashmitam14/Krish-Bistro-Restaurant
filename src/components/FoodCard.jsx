@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Star, ShoppingCart } from 'lucide-react';
 
 const FoodCard = ({ item, onAddToCart }) => {
@@ -8,11 +9,12 @@ const FoodCard = ({ item, onAddToCart }) => {
     <div className="group bg-white rounded-3xl overflow-hidden border border-burgundy/5 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full">
       {/* Image Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-rose-light/20">
-        <img
+        <Image
           src={image}
           alt={name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         
         {/* Chef Special Badge */}

@@ -1,14 +1,23 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Play, Compass, DollarSign, Clock } from 'lucide-react';
 import Button from './Button';
 
 const Hero = () => {
   return (
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-      {/* Outer container with rounded corners and vignette background */}
-      <div className="relative rounded-[2.5rem] overflow-hidden min-h-[550px] md:min-h-[620px] flex flex-col justify-end p-6 sm:p-12 md:p-16 shadow-lg bg-cover bg-center"
-           style={{ backgroundImage: `url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200')` }}>
+      {/* Outer container with rounded corners */}
+      <div className="relative rounded-[2.5rem] overflow-hidden min-h-[550px] md:min-h-[620px] flex flex-col justify-end p-6 sm:p-12 md:p-16 shadow-lg">
+        {/* Next.js optimized background image */}
+        <Image
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200"
+          alt="Krish Bistro Ambience"
+          fill
+          priority
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="object-cover -z-10"
+        />
         
         {/* Gradients to fade out at bottom and left overlay */}
         <div className="absolute inset-0 bg-black/35 z-0"></div>
@@ -30,7 +39,7 @@ const Hero = () => {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-4 items-center">
-            <Link to="/flavours">
+            <Link href="/flavours">
               <Button variant="primary" className="px-8 py-3.5 shadow-md">
                 <span>Explore Flavors</span>
               </Button>
@@ -74,7 +83,7 @@ const Hero = () => {
               </div>
               
               <Link 
-                to="/visit" 
+                href="/visit" 
                 className="p-3 bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-white rounded-full transition-all flex items-center justify-center self-center"
                 aria-label="View locations page"
               >

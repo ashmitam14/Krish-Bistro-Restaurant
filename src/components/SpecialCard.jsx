@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 const SpecialCard = ({ offer }) => {
@@ -9,11 +10,12 @@ const SpecialCard = ({ offer }) => {
     <div className="group bg-white rounded-3xl overflow-hidden border border-burgundy/5 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full">
       {/* Image Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-rose-light/20">
-        <img
+        <Image
           src={image}
           alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         
         {/* Special Badge */}
@@ -58,7 +60,7 @@ const SpecialCard = ({ offer }) => {
             </a>
           ) : (
             <Link
-              to={linkUrl}
+              href={linkUrl}
               className="text-burgundy hover:text-burgundy-dark font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all"
             >
               <span>{linkText}</span>

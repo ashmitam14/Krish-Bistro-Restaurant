@@ -1,10 +1,12 @@
+"use client";
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Search, User, Sparkles } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -16,7 +18,7 @@ const Navbar = () => {
 
   const isActive = (path) => {
     if (path.startsWith('#')) return false;
-    return location.pathname === path;
+    return pathname === path;
   };
 
   return (
@@ -37,7 +39,7 @@ const Navbar = () => {
 
           {/* Logo */}
           <div className="flex-1 md:flex-initial flex justify-center md:justify-start">
-            <Link to="/" className="flex items-center">
+            <Link href="/" className="flex items-center">
               <span className="font-serif text-3xl font-bold italic tracking-wide text-burgundy">
                 Krish Bistro
               </span>
@@ -58,7 +60,7 @@ const Navbar = () => {
                   </a>
                 ) : (
                   <Link
-                    to={link.path}
+                    href={link.path}
                     className={`font-medium text-sm transition-colors relative py-2 group ${
                       isActive(link.path)
                         ? 'text-burgundy font-semibold'
@@ -78,7 +80,7 @@ const Navbar = () => {
           {/* Right Icons */}
           <div className="flex items-center space-x-4">
             <Link
-              to="/flavours"
+              href="/flavours"
               className="text-burgundy hover:text-burgundy-dark p-2 hover:bg-rose-light/50 rounded-full transition-all"
               aria-label="Search dishes"
             >
@@ -135,7 +137,7 @@ const Navbar = () => {
                   </a>
                 ) : (
                   <Link
-                    to={link.path}
+                    href={link.path}
                     onClick={() => setIsOpen(false)}
                     className={`font-medium text-lg py-2 border-b border-burgundy/5 transition-colors ${
                       isActive(link.path)
@@ -156,7 +158,7 @@ const Navbar = () => {
               <span>Taste the Grandeur</span>
             </div>
             <Link
-              to="/flavours"
+              href="/flavours"
               onClick={() => setIsOpen(false)}
               className="block w-full py-3 bg-burgundy hover:bg-burgundy-dark text-white font-medium rounded-full shadow-md transition-colors"
             >
