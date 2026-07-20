@@ -59,7 +59,7 @@ export const menuItems = [
     isChefSpecial: false,
     isBudgetFriendly: false,
     description: 'Fresh salmon fillet, pan-seared to perfection, served over grilled asparagus, baby potatoes, and a lemon dill butter sauce.',
-    image: 'https://images.unsplash.com/photo-1485921325814-a50431496cc9?auto=format&fit=crop&q=80&w=600',
+    image: '/salmon-dish.svg',
     category: 'MAIN COURSE'
   },
   {
@@ -159,7 +159,7 @@ export const menuItems = [
     isChefSpecial: true,
     isBudgetFriendly: false,
     description: 'Linguine pasta tossed with prawns, mussels, and squid in a spicy cherry tomato and white wine sauce.',
-    image: 'https://images.unsplash.com/photo-1563379971899-660589a01cc3?auto=format&fit=crop&q=80&w=600',
+    image: '/salmon-dish.svg',
     category: 'PASTA & NOODLES'
   },
   {

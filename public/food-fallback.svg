@@ -1,0 +1,38 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="154" y1="74" x2="1048" y2="825" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8F6"/>
+      <stop offset="1" stop-color="#F6E4DF"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="337" y1="366" x2="863" y2="694" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4DCD5"/>
+    </linearGradient>
+    <linearGradient id="dish" x1="456" y1="388" x2="745" y2="629" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A1736"/>
+      <stop offset="1" stop-color="#B43A5D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="498" y1="286" x2="698" y2="468" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="56" fill="url(#bg)"/>
+  <circle cx="980" cy="170" r="150" fill="#F6D6CF" opacity="0.55"/>
+  <circle cx="214" cy="720" r="190" fill="#EBC3B8" opacity="0.35"/>
+  <ellipse cx="600" cy="610" rx="300" ry="120" fill="#E7C1B7" opacity="0.45"/>
+  <ellipse cx="600" cy="580" rx="240" ry="95" fill="url(#plate)"/>
+  <ellipse cx="600" cy="565" rx="176" ry="66" fill="#FFFDFB"/>
+  <path d="M510 560C550 510 615 500 684 525C706 533 721 547 731 565C704 599 650 620 592 621C545 621 507 601 482 575C489 569 498 565 510 560Z" fill="url(#dish)"/>
+  <path d="M532 548C549 519 579 504 619 503C653 503 686 516 709 537C691 548 672 560 650 569C612 585 571 586 536 574C525 569 518 560 532 548Z" fill="#8D2343" opacity="0.9"/>
+  <circle cx="545" cy="548" r="10" fill="url(#accent)"/>
+  <circle cx="580" cy="536" r="12" fill="url(#accent)"/>
+  <circle cx="622" cy="528" r="11" fill="url(#accent)"/>
+  <circle cx="662" cy="539" r="9" fill="url(#accent)"/>
+  <path d="M589 350C570 315 567 289 584 257" stroke="#7A1736" stroke-width="16" stroke-linecap="round"/>
+  <path d="M642 345C638 310 649 286 676 258" stroke="#7A1736" stroke-width="16" stroke-linecap="round"/>
+  <path d="M537 350C524 318 525 292 542 261" stroke="#7A1736" stroke-width="16" stroke-linecap="round"/>
+  <path d="M724 360C748 332 767 317 796 305" stroke="#B43A5D" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+  <path d="M448 360C428 336 406 323 379 315" stroke="#B43A5D" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+  <rect x="314" y="676" width="572" height="18" rx="9" fill="#D7A89A" opacity="0.55"/>
+</svg>
