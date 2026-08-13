@@ -3,13 +3,21 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Minus, Plus, ShoppingCart, X } from 'lucide-react';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
+
+const KB_ORDERS_KEY = 'kb_orders';
+
+function generateOrderId() {
+  return 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+}
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     setMounted(true);
@@ -121,7 +129,7 @@ export function CartProvider({ children }) {
                               <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#3F3335]/55">{item.category}</p>
                             </div>
                             <span className="font-serif text-base font-semibold text-[#3F3335]">
-                              ${(item.price * item.quantity).toFixed(2)}
+                              ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                             </span>
                           </div>
 
@@ -146,7 +154,7 @@ export function CartProvider({ children }) {
                               </button>
                             </div>
 
-                            <span className="text-sm font-medium text-[#3F3335]/70">${item.price.toFixed(2)} each</span>
+                            <span className="text-sm font-medium text-[#3F3335]/70">₹{item.price.toLocaleString('en-IN')} each</span>
                           </div>
                         </div>
                       </div>
@@ -172,7 +180,7 @@ export function CartProvider({ children }) {
                 </div>
                 <div className="mt-2 flex items-center justify-between text-base">
                   <span className="font-serif font-bold text-burgundy">Total</span>
-                  <span className="font-serif text-xl font-bold text-[#3F3335]">${cartTotal.toFixed(2)}</span>
+                  <span className="font-serif text-xl font-bold text-[#3F3335]">₹{cartTotal.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="mt-4 flex gap-3">
                   <button
@@ -186,6 +194,26 @@ export function CartProvider({ children }) {
                   <button
                     type="button"
                     className="flex-1 rounded-2xl bg-burgundy px-4 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(92,6,28,0.18)] transition hover:bg-burgundy-dark"
+                    onClick={() => {
+                      if (items.length === 0) return;
+                      // Save order to localStorage
+                      try {
+                        const order = {
+                          id: generateOrderId(),
+                          userEmail: user?.email || 'guest',
+                          items: items.map((i) => ({ name: i.name, quantity: i.quantity, price: i.price })),
+                          total: cartTotal,
+                          status: 'Confirmed',
+                          date: new Date().toISOString(),
+                        };
+                        const existing = JSON.parse(localStorage.getItem(KB_ORDERS_KEY) || '[]');
+                        localStorage.setItem(KB_ORDERS_KEY, JSON.stringify([order, ...existing]));
+                        // Notify admin tab in real time
+                        try { new BroadcastChannel('kb_admin').postMessage({ type: 'NEW_ORDER', payload: order }); } catch { /* ignore */ }
+                      } catch { /* ignore */ }
+                      clearCart();
+                      setIsCartOpen(false);
+                    }}
                   >
                     Proceed
                   </button>

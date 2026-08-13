@@ -28,7 +28,7 @@ const Chatbot = () => {
       } else if (query.includes('reserve') || query.includes('book') || query.includes('table')) {
         botResponse = "To book a table, you can head to our Specials page to book the Grand Menu, or submit an inquiry on the Flavors page for Private Dining.";
       } else if (query.includes('menu') || query.includes('dish') || query.includes('eat')) {
-        botResponse = "Our signature dishes include the Truffle Mushroom Risotto ($24.00), Saffron Butter Chicken ($28.50), and Seared Atlantic Salmon ($32.00). View them all under the Flavors tab!";
+        botResponse = "Our signature dishes include the Truffle Mushroom Risotto (₹1,999), Saffron Butter Chicken (₹2,399), and Seared Atlantic Salmon (₹2,699). View them all under the Flavors tab!";
       } else if (query.includes('location') || query.includes('address') || query.includes('where')) {
         botResponse = "We are located at 742 Evergreen Terrace, Culinary District, Ste. 100, Mumbai. There is a map available at the bottom of our Home page!";
       }

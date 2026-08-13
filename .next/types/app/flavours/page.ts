@@ -1,4 +1,4 @@
-// File: C:\Users\ashmi\Desktop\Krish Bistro Restaurant\src\app\flavours\page.jsx
+// File: C:\Users\ashmi\OneDrive\Desktop\Krish Bistro Restaurant\src\app\flavours\page.jsx
 import * as entry from '../../../../src/app/flavours/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

@@ -13,7 +13,7 @@ export const weeklyHighlights = [
     badge: 'FRI - SUN',
     title: 'Weekend Feast',
     description: 'A generous four-person shared experience featuring our signature slow-roasted herb chicken and bottomless sides.',
-    price: '$120',
+    price: '₹9,999',
     linkText: 'Reserve Table',
     linkUrl: '/visit',
     image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600'
@@ -23,7 +23,7 @@ export const weeklyHighlights = [
     badge: 'BEST VALUE',
     title: 'Family Combo',
     description: "Tailored for families of four. Choice of two main entrées, two children's meals, and a signature dessert platter.",
-    price: '$85',
+    price: '₹7,199',
     linkText: 'Order Now',
     linkUrl: '/flavours',
     image: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=600'
