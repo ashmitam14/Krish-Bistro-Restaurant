@@ -1,7 +1,7 @@
 import './globals.css';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Chatbot from '../components/Chatbot';
+import ConditionalShell from '../components/ConditionalShell';
+import { AuthProvider } from '../components/AuthContext';
+import { FavouritesProvider } from '../components/FavouritesContext';
 import { CartProvider } from '../components/CartContext';
 import { Outfit, Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 
@@ -34,27 +34,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${outfit.variable} ${playfairDisplay.variable} ${plusJakartaSans.variable}`}>
       <body className="overflow-x-hidden">
-        <CartProvider>
-          <div className="flex flex-col min-h-screen selection:bg-burgundy selection:text-white">
-            {/* Navbar */}
-            <Navbar />
-
-            {/* Main Content Area */}
-            <main className="flex-grow">
-              {children}
-            </main>
-
-            {/* Footer */}
-            <Footer />
-
-            {/* Floating Chatbot Assistant */}
-            <Chatbot />
-          </div>
-        </CartProvider>
+        <AuthProvider>
+          <FavouritesProvider>
+            <CartProvider>
+              <ConditionalShell>
+                {children}
+              </ConditionalShell>
+            </CartProvider>
+          </FavouritesProvider>
+        </AuthProvider>
       </body>
     </html>
   );
 }
-

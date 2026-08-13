@@ -3,7 +3,7 @@ export const menuItems = [
   {
     id: 'starter-1',
     name: 'Truffle Mushroom Risotto',
-    price: 24.00,
+    price: 490,
     rating: 4.9,
     isVeg: true,
     isChefSpecial: true,
@@ -15,7 +15,7 @@ export const menuItems = [
   {
     id: 'starter-2',
     name: 'Saffron Butter Chicken',
-    price: 28.50,
+    price: 480,
     rating: 4.8,
     isVeg: false,
     isChefSpecial: false,
@@ -27,7 +27,7 @@ export const menuItems = [
   {
     id: 'starter-3',
     name: 'Classic Greek Salad',
-    price: 18.00,
+    price: 320,
     rating: 4.5,
     isVeg: true,
     isChefSpecial: false,
@@ -39,7 +39,7 @@ export const menuItems = [
   {
     id: 'starter-4',
     name: 'Crispy Calamari',
-    price: 19.50,
+    price: 350,
     rating: 4.6,
     isVeg: false,
     isChefSpecial: false,
@@ -53,7 +53,7 @@ export const menuItems = [
   {
     id: 'main-1',
     name: 'Seared Atlantic Salmon',
-    price: 32.00,
+    price: 500,
     rating: 4.7,
     isVeg: false,
     isChefSpecial: false,
@@ -65,7 +65,7 @@ export const menuItems = [
   {
     id: 'main-2',
     name: 'Lamb Rogan Josh',
-    price: 30.00,
+    price: 470,
     rating: 4.6,
     isVeg: false,
     isChefSpecial: false,
@@ -77,7 +77,7 @@ export const menuItems = [
   {
     id: 'main-3',
     name: 'Black Angus Ribeye',
-    price: 45.00,
+    price: 499,
     rating: 4.9,
     isVeg: false,
     isChefSpecial: true,
@@ -89,7 +89,7 @@ export const menuItems = [
   {
     id: 'main-4',
     name: 'Paneer Lababdar',
-    price: 22.00,
+    price: 380,
     rating: 4.7,
     isVeg: true,
     isChefSpecial: false,
@@ -103,7 +103,7 @@ export const menuItems = [
   {
     id: 'rice-1',
     name: 'Awadhi Mutton Biryani',
-    price: 29.00,
+    price: 460,
     rating: 4.9,
     isVeg: false,
     isChefSpecial: true,
@@ -115,7 +115,7 @@ export const menuItems = [
   {
     id: 'rice-2',
     name: 'Subz Dum Biryani',
-    price: 21.00,
+    price: 360,
     rating: 4.7,
     isVeg: true,
     isChefSpecial: false,
@@ -127,7 +127,7 @@ export const menuItems = [
   {
     id: 'rice-3',
     name: 'Jeera Rice & Dal Makhani',
-    price: 17.50,
+    price: 310,
     rating: 4.8,
     isVeg: true,
     isChefSpecial: false,
@@ -141,7 +141,7 @@ export const menuItems = [
   {
     id: 'pasta-1',
     name: 'Truffle Mushroom Fettuccine',
-    price: 25.00,
+    price: 430,
     rating: 4.8,
     isVeg: true,
     isChefSpecial: false,
@@ -153,7 +153,7 @@ export const menuItems = [
   {
     id: 'pasta-2',
     name: 'Spicy Seafood Linguine',
-    price: 29.50,
+    price: 490,
     rating: 4.7,
     isVeg: false,
     isChefSpecial: true,
@@ -165,7 +165,7 @@ export const menuItems = [
   {
     id: 'pasta-3',
     name: 'Basil Pesto Penne',
-    price: 19.00,
+    price: 340,
     rating: 4.6,
     isVeg: true,
     isChefSpecial: false,
@@ -179,7 +179,7 @@ export const menuItems = [
   {
     id: 'bev-1',
     name: 'Hibiscus Rose Mocktail',
-    price: 9.50,
+    price: 300,
     rating: 4.7,
     isVeg: true,
     isChefSpecial: false,
@@ -191,7 +191,7 @@ export const menuItems = [
   {
     id: 'bev-2',
     name: 'Espresso Martini (Non-Alc)',
-    price: 11.00,
+    price: 320,
     rating: 4.8,
     isVeg: true,
     isChefSpecial: true,
@@ -203,7 +203,7 @@ export const menuItems = [
   {
     id: 'bev-3',
     name: 'Fresh Mint & Lime Cooler',
-    price: 7.50,
+    price: 300,
     rating: 4.5,
     isVeg: true,
     isChefSpecial: false,
@@ -217,7 +217,7 @@ export const menuItems = [
   {
     id: 'dessert-1',
     name: 'Classic Tiramisu',
-    price: 16.00,
+    price: 330,
     rating: 4.9,
     isVeg: true,
     isChefSpecial: false,
@@ -229,7 +229,7 @@ export const menuItems = [
   {
     id: 'dessert-2',
     name: 'Molten Lava Cake',
-    price: 15.00,
+    price: 350,
     rating: 4.8,
     isVeg: true,
     isChefSpecial: true,
@@ -241,7 +241,7 @@ export const menuItems = [
   {
     id: 'dessert-3',
     name: 'Saffron Pistachio Kulfi',
-    price: 12.50,
+    price: 310,
     rating: 4.7,
     isVeg: true,
     isChefSpecial: false,

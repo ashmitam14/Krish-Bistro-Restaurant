@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
-import { Info, ShoppingCart, Star, X } from 'lucide-react';
+import { Heart, ShoppingCart, Star, UtensilsCrossed, X } from 'lucide-react';
 import { dishDetailsById } from '../data/dishDetails';
 import { useCart } from './CartContext';
+import { useFavourites } from './FavouritesContext';
 
 const FALLBACK_IMAGE = '/food-fallback.svg';
 
@@ -12,6 +13,8 @@ const FoodCard = ({ item, onAddToCart }) => {
   const [currentImage, setCurrentImage] = useState(image);
   const [isDishInfoOpen, setIsDishInfoOpen] = useState(false);
   const { addToCart } = useCart();
+  const { isFavourited, toggleFavourite } = useFavourites();
+  const isFavourite = isFavourited(item.id);
   const dishDetails = dishDetailsById[item.id] || {
     id: item.id,
     name,
@@ -247,9 +250,10 @@ const FoodCard = ({ item, onAddToCart }) => {
             type="button"
             onClick={() => setIsDishInfoOpen(true)}
             className="absolute right-7 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-burgundy/15 bg-[#FDF8F7] text-burgundy shadow-sm transition hover:bg-burgundy hover:text-white"
-            aria-label={`Know your dish: ${name}`}
+            aria-label={`View preparation & ingredients: ${name}`}
+            title="View preparation & ingredients"
           >
-            <Info className="h-3.5 w-3.5" />
+            <UtensilsCrossed className="h-3.5 w-3.5" />
           </button>
           
           {/* Veg/Non-Veg Dot Indicator */}
@@ -266,10 +270,10 @@ const FoodCard = ({ item, onAddToCart }) => {
           {description}
         </p>
 
-        {/* Footer: Price & Add button */}
+        {/* Footer: Price & Add to Cart */}
         <div className="flex items-center justify-between mt-auto">
           <span className="font-serif text-xl font-bold text-[#3F3335]">
-            ${price.toFixed(2)}
+            ₹{price.toLocaleString('en-IN')}
           </span>
           <button
             onClick={() => (onAddToCart ? onAddToCart(item) : addToCart(item))}
@@ -277,6 +281,27 @@ const FoodCard = ({ item, onAddToCart }) => {
             aria-label={`Add ${name} to cart`}
           >
             <ShoppingCart className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Favourites Row */}
+        <div className="mt-3 pt-3 border-t border-burgundy/8 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => toggleFavourite(item)}
+            className={`flex items-center gap-1.5 text-xs font-medium transition-all duration-200 ${
+              isFavourite
+                ? 'text-burgundy'
+                : 'text-[#3F3335]/50 hover:text-burgundy'
+            }`}
+            aria-label={isFavourite ? `Remove ${name} from favourites` : `Add ${name} to favourites`}
+          >
+            <Heart
+              className={`h-4 w-4 transition-all duration-200 ${
+                isFavourite ? 'fill-burgundy stroke-burgundy' : 'stroke-current'
+              }`}
+            />
+            <span>{isFavourite ? 'Saved to Favourites' : 'Add to Favourites'}</span>
           </button>
         </div>
       </div>
